@@ -1,0 +1,53 @@
+http:
+  routers:
+
+    v1_lembar-observasi-dan-cpo-ruang-perinatologi_create_POST:
+      rule: "PathPrefix(`/v1.0/lembar-observasi-dan-cpo-ruang-perinatologi/create`) && (Method(`POST`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_lembar-observasi-dan-cpo-ruang-perinatologi_get-list_GET:
+      rule: "PathPrefix(`/v1.0/lembar-observasi-dan-cpo-ruang-perinatologi/get-list`) && (Method(`GET`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_lembar-observasi-dan-cpo-ruang-perinatologi_get-by-id_GET:
+      rule: "PathPrefix(`/v1.0/lembar-observasi-dan-cpo-ruang-perinatologi/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_lembar-observasi-dan-cpo-ruang-perinatologi_update_PUT:
+      rule: "PathPrefix(`/v1.0/lembar-observasi-dan-cpo-ruang-perinatologi/update`) && (Method(`PUT`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_lembar-observasi-dan-cpo-ruang-perinatologi_delete_DELETE:
+      rule: "PathPrefix(`/v1.0/lembar-observasi-dan-cpo-ruang-perinatologi/delete/`) && (Method(`DELETE`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+  services:
+    service-erm:
+      loadBalancer:
+        servers:
+          - url: '{{ env "SERVICE_ERM_URL" }}'
