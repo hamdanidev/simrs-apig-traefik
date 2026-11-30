@@ -1,0 +1,53 @@
+http:
+  routers:
+
+    v1_observasi-perawatan-metode-kanguru_create_POST:
+      rule: "PathPrefix(`/v1.0/observasi-perawatan-metode-kanguru/create`) && (Method(`POST`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_observasi-perawatan-metode-kanguru_get-list_GET:
+      rule: "PathPrefix(`/v1.0/observasi-perawatan-metode-kanguru/get-list`) && (Method(`GET`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_observasi-perawatan-metode-kanguru_get-by-id_GET:
+      rule: "PathPrefix(`/v1.0/observasi-perawatan-metode-kanguru/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_observasi-perawatan-metode-kanguru_update_PUT:
+      rule: "PathPrefix(`/v1.0/observasi-perawatan-metode-kanguru/update`) && (Method(`PUT`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_observasi-perawatan-metode-kanguru_delete_DELETE:
+      rule: "PathPrefix(`/v1.0/observasi-perawatan-metode-kanguru/delete/`) && (Method(`DELETE`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+  services:
+    service-erm:
+      loadBalancer:
+        servers:
+          - url: '{{ env "SERVICE_ERM_URL" }}'

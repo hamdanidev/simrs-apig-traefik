@@ -1,0 +1,53 @@
+http:
+  routers:
+
+    v1_register-neonatal-ruang-perinatologi_create_POST:
+      rule: "PathPrefix(`/v1.0/register-neonatal-ruang-perinatologi/create`) && (Method(`POST`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_register-neonatal-ruang-perinatologi_get-list_GET:
+      rule: "PathPrefix(`/v1.0/register-neonatal-ruang-perinatologi/get-list`) && (Method(`GET`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_register-neonatal-ruang-perinatologi_get-by-id_GET:
+      rule: "PathPrefix(`/v1.0/register-neonatal-ruang-perinatologi/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_register-neonatal-ruang-perinatologi_update_PUT:
+      rule: "PathPrefix(`/v1.0/register-neonatal-ruang-perinatologi/update`) && (Method(`PUT`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_register-neonatal-ruang-perinatologi_delete_DELETE:
+      rule: "PathPrefix(`/v1.0/register-neonatal-ruang-perinatologi/delete/`) && (Method(`DELETE`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+  services:
+    service-erm:
+      loadBalancer:
+        servers:
+          - url: '{{ env "SERVICE_ERM_URL" }}'
