@@ -9,6 +9,9 @@
          Pindahkan tepat di bawah router aslinya (nama tanpa prefix duplicat).
       3. -Comment / -Hide     : jadikan blok duplikat sebagai komentar (# ).
          -UnComment / -UnHide : hapus komentar (# ) dari blok duplikat.
+         -Delete / -Remove    : HAPUS total blok duplikat (aktif maupun terkomentar)
+                                yang router aslinya ada di file yang sama.
+                                Duplikat orphan (tanpa original) TIDAK dihapus.
       4. Urutan deterministik (by FullName). Rule/service/entryPoints/middlewares
          tidak diubah. Nama router tidak diubah (aman setelah rapihkan-router.ps1).
 
@@ -20,6 +23,10 @@
 
 .PARAMETER UnComment
     Alias: -UnHide. Hapus komentar (# ) dari blok duplikat yang sedang dikomentari.
+
+.PARAMETER Delete
+    Alias: -Remove. Hapus blok router duplikat (header + anak + blank line trailing).
+    Tidak bisa digabung dengan -Comment / -UnComment. Sangat disarankan pakai -Backup.
 
 .PARAMETER WhatIf
     Dry-run (tidak menulis).
@@ -41,6 +48,12 @@
 
 .EXAMPLE
     .\rapihkan-duplikat.ps1 -UnHide -Backup
+
+.EXAMPLE
+    .\rapihkan-duplikat.ps1 -Delete -WhatIf
+
+.EXAMPLE
+    .\rapihkan-duplikat.ps1 -Root .\dynamic -Remove -Backup
 #>
 
 [CmdletBinding()]
@@ -54,12 +67,16 @@ param(
     [Alias('UnHide')]
     [switch]$UnComment,
 
+    [Alias('Remove')]
+    [switch]$Delete,
+
     [switch]$WhatIf,
     [switch]$Backup
 )
 
-if ($Comment -and $UnComment) {
-    throw "Tidak bisa memakai -Comment dan -UnComment bersamaan."
+$modeCount = @($Comment.IsPresent, $UnComment.IsPresent, $Delete.IsPresent) | Where-Object { $_ } | Measure-Object | Select-Object -ExpandProperty Count
+if ($modeCount -gt 1) {
+    throw "-Comment, -UnComment, dan -Delete tidak bisa dipakai bersamaan."
 }
 
 if (-not $Root) { $Root = (Get-Location).Path }
@@ -68,8 +85,8 @@ if (-not (Test-Path -LiteralPath $Root)) {
 }
 $Root = (Resolve-Path -LiteralPath $Root).Path
 
-# Commented blocks hanya dideteksi kalau kita mau uncomment
-$detectCommented = $UnComment.IsPresent
+# Commented blocks hanya dideteksi kalau kita mau uncomment / delete
+$detectCommented = $UnComment.IsPresent -or $Delete.IsPresent
 
 $files = @(Get-ChildItem -LiteralPath $Root -Recurse -File -Include '*.yml', '*.yaml' | Sort-Object FullName)
 if ($files.Count -eq 0) {
@@ -82,6 +99,7 @@ Write-Host "File        : $($files.Count)"                                      
 Write-Host ("Mode        : " + $(if ($WhatIf) { 'WHATIF' } else { 'APPLY' }))    -ForegroundColor Cyan
 if ($Comment)   { Write-Host "Comment     : ON"                                 -ForegroundColor Cyan }
 if ($UnComment) { Write-Host "UnComment   : ON"                                 -ForegroundColor Cyan }
+if ($Delete)    { Write-Host "Delete      : ON"                                 -ForegroundColor Yellow }
 Write-Host ''
 
 # ---------------- Helper ----------------
@@ -101,6 +119,7 @@ $totalFiles       = 0
 $totalMoved       = 0
 $totalCommented   = 0
 $totalUncommented = 0
+$totalDeleted     = 0
 
 foreach ($file in $files) {
     # Baca + deteksi BOM / EOL
@@ -133,9 +152,15 @@ foreach ($file in $files) {
                 $j++
             }
 
+            # rule: harus anak LANGSUNG (indent = indent anak pertama),
+            # supaya parent seperti "routers:" tidak ikut terdeteksi sebagai router.
             $hasRule = $false
-            for ($k = $i + 1; $k -lt $j; $k++) {
-                if ($lines[$k] -match '^[ \t]+rule:') { $hasRule = $true; break }
+            if ($j -gt $i + 1 -and $lines[$i + 1] -match '^([ \t]+)') {
+                $childInd    = $Matches[1].Length
+                $childRuleRx = "^[ \t]{$childInd}rule:"
+                for ($k = $i + 1; $k -lt $j; $k++) {
+                    if ($lines[$k] -match $childRuleRx) { $hasRule = $true; break }
+                }
             }
             if (-not $hasRule) { continue }
 
@@ -158,12 +183,16 @@ foreach ($file in $files) {
             if (-not (Test-IsDuplicateName -Name $name)) { continue }
 
             # Anak-anak block: semua baris dengan # di posisi $base
+            # Stop juga di header terkomentar berikutnya ("# <nama>" tanpa indent tambahan),
+            # supaya blok terkomentar yang berdempetan tidak tergabung.
             $prefixPattern = "^[ \t]{$base}#"
+            $siblingHdrRx  = "^[ \t]{$base}# \S"
             $j = $i + 1
             while ($j -lt $n) {
                 $l = $lines[$j]
                 if ($l.Trim() -eq '') { break }
                 if ($l -notmatch $prefixPattern) { break }
+                if ($l -match $siblingHdrRx) { break }
                 $j++
             }
 
@@ -203,6 +232,19 @@ foreach ($file in $files) {
             $dupsByOriginal[$orig] = [System.Collections.Generic.List[object]]::new()
         }
         $dupsByOriginal[$orig].Add($b)
+    }
+
+    # Start-line blok duplikat yang akan dihapus (hanya yang punya original)
+    $deleteStarts = [System.Collections.Generic.HashSet[int]]::new()
+    if ($Delete) {
+        foreach ($list in $dupsByOriginal.Values) {
+            foreach ($d in $list) { [void]$deleteStarts.Add($d.Start) }
+        }
+        foreach ($b in $blocks) {
+            if ($b.IsDuplicate -and -not $deleteStarts.Contains($b.Start)) {
+                Write-Warning ("[{0}] orphan '{1}' (baris {2}) tidak punya router asli -> tidak dihapus" -f $file.FullName, $b.Name, ($b.Start + 1))
+            }
+        }
     }
 
     # ---- 2b) Cek apakah ada aksi yang perlu dilakukan ----
@@ -274,17 +316,18 @@ foreach ($file in $files) {
 
     # ---- 5) Hitung berapa duplikat yang perlu dipindah ----
     $movedCount = 0
-    foreach ($origName in $dupsByOriginal.Keys) {
+    if (-not $Delete) { foreach ($origName in $dupsByOriginal.Keys) {
         $origBlock = $blockByName[$origName]
         foreach ($d in $dupsByOriginal[$origName]) {
             if ($d.Start -lt $origBlock.Start) { $movedCount++ }
         }
-    }
+    } }
 
     # ---- 6) Bangun output + apply Comment / UnComment ----
     $outLines       = [System.Collections.Generic.List[string]]::new()
     $commentedCount = 0
     $uncomCount     = 0
+    $deletedCount   = 0
 
     foreach ($seg in $ordered) {
         if ($seg.Type -eq 'other') {
@@ -293,6 +336,14 @@ foreach ($file in $files) {
         }
 
         $b           = $seg.Block
+
+        # -Delete: buang seluruh segment (header + anak + blank trailing)
+        if ($Delete -and $deleteStarts.Contains($b.Start)) {
+            $deletedCount++
+            Write-Verbose ("hapus '{0}' baris {1}-{2}{3}" -f $b.Name, ($b.Start + 1), ($seg.End + 1), $(if ($b.IsCommented) { ' (commented)' } else { '' }))
+            continue
+        }
+
         $doComment   = $Comment   -and $b.IsDuplicate -and (-not $b.IsCommented)
         $doUnComment = $UnComment -and $b.IsDuplicate -and $b.IsCommented
 
@@ -332,6 +383,12 @@ foreach ($file in $files) {
         }
     }
 
+    # Jaga newline di akhir file (bisa ikut terbuang kalau duplikat ada di paling bawah)
+    if ($Delete -and $deletedCount -gt 0 -and $text.EndsWith("`n") -and
+        $outLines.Count -gt 0 -and $outLines[$outLines.Count - 1] -ne '') {
+        $outLines.Add('')
+    }
+
     # ---- 7) Bandingkan & tulis ----
     $newText = ($outLines -join $eol)
     if ($newText -eq $text) {
@@ -341,7 +398,7 @@ foreach ($file in $files) {
 
     Write-Host "[$($file.FullName)]" -ForegroundColor Cyan
     if ($WhatIf) {
-        Write-Host ("  [WHATIF] moved={0}, commented={1}, uncommented={2}" -f $movedCount, $commentedCount, $uncomCount) -ForegroundColor DarkYellow
+        Write-Host ("  [WHATIF] moved={0}, commented={1}, uncommented={2}, deleted={3}" -f $movedCount, $commentedCount, $uncomCount, $deletedCount) -ForegroundColor DarkYellow
     }
     else {
         if ($Backup) {
@@ -350,7 +407,7 @@ foreach ($file in $files) {
         }
         $enc = [System.Text.UTF8Encoding]::new([bool]$hasBom)
         [System.IO.File]::WriteAllText($file.FullName, $newText, $enc)
-        Write-Host ("  [OK] moved={0}, commented={1}, uncommented={2}" -f $movedCount, $commentedCount, $uncomCount) -ForegroundColor Green
+        Write-Host ("  [OK] moved={0}, commented={1}, uncommented={2}, deleted={3}" -f $movedCount, $commentedCount, $uncomCount, $deletedCount) -ForegroundColor Green
     }
     Write-Host ''
 
@@ -358,7 +415,8 @@ foreach ($file in $files) {
     $totalMoved       += $movedCount
     $totalCommented   += $commentedCount
     $totalUncommented += $uncomCount
+    $totalDeleted     += $deletedCount
 }
 
-Write-Host ("Selesai. File: {0}, dipindah: {1}, dikomentari: {2}, di-uncomment: {3}" `
-            -f $totalFiles, $totalMoved, $totalCommented, $totalUncommented) -ForegroundColor Cyan
+Write-Host ("Selesai. File: {0}, dipindah: {1}, dikomentari: {2}, di-uncomment: {3}, dihapus: {4}" `
+            -f $totalFiles, $totalMoved, $totalCommented, $totalUncommented, $totalDeleted) -ForegroundColor Cyan

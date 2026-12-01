@@ -73,14 +73,6 @@ http:
       middlewares:
         - "simrs-cors"
 
-    # duplicat_v1_ppds_bagian-ppds_getlist-bagian-ppds_GET:
-    #   rule: "PathPrefix(`/v1.0/ppds/bagian-ppds/getlist-bagian-ppds`) && (Method(`GET`) || Method(`OPTIONS`))"
-    #   service: service-diklat
-    #   entryPoints:
-    #     - web
-    #   middlewares:
-    #     - "simrs-cors"
-
     v1_ppds_bagian-ppds_detail-input-ujian_GET:
       rule: "PathPrefix(`/v1.0/ppds/bagian-ppds/detail-input-ujian/`) && (Method(`GET`) || Method(`OPTIONS`))"
       service: service-diklat
@@ -112,14 +104,6 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-
-    # duplicat_v1_ppds_laporan-kegiatan-ppds_get-by-id_GET:
-    #   rule: "PathPrefix(`/v1.0/ppds/laporan-kegiatan-ppds/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
-    #   service: service-diklat
-    #   entryPoints:
-    #     - web
-    #   middlewares:
-    #     - "simrs-cors"
 
     v1_ppds_laporan-kegiatan-ppds_get-by-id-bagian-ppds_GET:
       rule: "PathPrefix(`/v1.0/ppds/laporan-kegiatan-ppds/get-by-id-bagian-ppds/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -168,14 +152,6 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-
-    # duplicat_v1_ppds_laporan-ujian-ppds_get-by-id_GET:
-    #   rule: "PathPrefix(`/v1.0/ppds/laporan-ujian-ppds/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
-    #   service: service-diklat
-    #   entryPoints:
-    #     - web
-    #   middlewares:
-    #     - "simrs-cors"
 
     v1_ppds_laporan-ujian-ppds_get-by-id-bagian-ppds_GET:
       rule: "PathPrefix(`/v1.0/ppds/laporan-ujian-ppds/get-by-id-bagian-ppds/`) && (Method(`GET`) || Method(`OPTIONS`))"

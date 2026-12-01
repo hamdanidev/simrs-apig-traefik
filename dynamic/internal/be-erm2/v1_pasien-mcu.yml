@@ -37,15 +37,6 @@ http:
         - "simrs-cors"
         - "simrs-auth"
 
-    # duplicat_v1_pasien-mcu_getlist_by-no-registrasi-khusus_GET:
-    #   rule: "PathPrefix(`/v1.0/pasien-mcu/getlist/by-no-registrasi-khusus/`) && (Method(`GET`) || Method(`OPTIONS`))"
-    #   service: service-erm
-    #   entryPoints:
-    #     - web
-    #   middlewares:
-    #     - "simrs-cors"
-    #     - "simrs-auth"
-
     v1_pasien-mcu_update_status_PUT:
       rule: "PathPrefix(`/v1.0/pasien-mcu/update/status/`) && (Method(`PUT`) || Method(`OPTIONS`))"
       service: service-erm
@@ -63,15 +54,6 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-
-    # duplicat_v1_pasien-mcu_update_status-khusus_PUT:
-    #   rule: "PathPrefix(`/v1.0/pasien-mcu/update/status-khusus/`) && (Method(`PUT`) || Method(`OPTIONS`))"
-    #   service: service-erm
-    #   entryPoints:
-    #     - web
-    #   middlewares:
-    #     - "simrs-cors"
-    #     - "simrs-auth"
 
   services:
     service-erm:

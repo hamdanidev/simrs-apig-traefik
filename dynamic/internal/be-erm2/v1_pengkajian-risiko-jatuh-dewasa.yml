@@ -1,6 +1,15 @@
 http:
   routers:
 
+    v1_pengkajian-risiko-jatuh-dewasa_create_POST:
+      rule: "PathPrefix(`/v1.0/pengkajian-risiko-jatuh-dewasa/create`) && (Method(`POST`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
     v1_pengkajian-risiko-jatuh-dewasa_get-list_GET:
       rule: "PathPrefix(`/v1.0/pengkajian-risiko-jatuh-dewasa/get-list`) && (Method(`GET`) || Method(`OPTIONS`))"
       service: service-erm
@@ -12,15 +21,6 @@ http:
 
     v1_pengkajian-risiko-jatuh-dewasa_get-by-id_GET:
       rule: "PathPrefix(`/v1.0/pengkajian-risiko-jatuh-dewasa/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
-      service: service-erm
-      entryPoints:
-        - web
-      middlewares:
-        - "simrs-cors"
-        - "simrs-auth"
-
-    v1_pengkajian-risiko-jatuh-dewasa_create_POST:
-      rule: "PathPrefix(`/v1.0/pengkajian-risiko-jatuh-dewasa/create`) && (Method(`POST`) || Method(`OPTIONS`))"
       service: service-erm
       entryPoints:
         - web
