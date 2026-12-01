@@ -46,7 +46,6 @@ http:
         - "simrs-cors"
         - "simrs-auth"
 
-
   services:
     service-erm:
       loadBalancer:
