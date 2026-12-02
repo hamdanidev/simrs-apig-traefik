@@ -1,10 +1,13 @@
 <#
 .SYNOPSIS
-    Ekstrak daftar URL + Method unik dari Postman Collection JSON.
+    Ekstrak daftar endpoint (path) + Method unik dari Postman Collection JSON.
 
 .DESCRIPTION
-    Mengambil setiap request.url.raw & request.method dari collection,
-    lalu menampilkan dalam format: <url> || <method> tanpa duplikat.
+    Mengambil request.url.path & request.method dari collection, lalu menampilkan
+    dalam format: /path/endpoint || METHOD tanpa duplikat.
+    - {{base_url}} dan query string tidak ikut.
+    - Segmen path berupa variabel ({{id}}, {{no_rm}}, dst.) dibuang, tetapi
+      garis miring di akhir dipertahankan (contoh: /get-by-id/).
     Dikelompokkan per kategori (top-level item) dengan baris kosong pemisah.
 
 .PARAMETER Path
@@ -14,10 +17,10 @@
     (Opsional) Path file output .txt. Jika tidak diisi, hasil tampil ke console.
 
 .EXAMPLE
-    .\extract-endpoints.ps1 -Path .\BE-ERM-Lesmana.json
+    .\extract-endpoints.ps1 -Path .\be.json
 
 .EXAMPLE
-    .\extract-endpoints.ps1 -Path .\BE-ERM-Lesmana.json -OutputPath .\endpoints.txt
+    .\extract-endpoints.ps1 -Path .\be.json -OutputPath .\endpoints.txt
 #>
 
 param(
@@ -41,25 +44,63 @@ if (-not $json -or -not $json.item) {
 
 $results = New-Object System.Collections.Generic.List[object]
 
+# --- Bangun path bersih dari request.url ---
+function Get-CleanPath {
+    param($url)
+
+    $segments = @()
+
+    if ($url -is [string]) {
+        # Format url berupa string biasa
+        $p = $url -replace '^\{\{[^}]+\}\}', ''   # hapus {{base_url}} di depan
+        $p = $p -replace '^https?://[^/]+', ''    # hapus scheme+host
+        $p = ($p -split '\?')[0]                  # hapus query string
+        $segments = $p -split '/' | Where-Object { $_ -ne '' }
+    }
+    elseif ($url.PSObject.Properties.Name -contains 'path' -and $url.path) {
+        $segments = @($url.path)
+    }
+    elseif ($url.raw) {
+        $p = $url.raw -replace '^\{\{[^}]+\}\}', ''
+        $p = $p -replace '^https?://[^/]+', ''
+        $p = ($p -split '\?')[0]
+        $segments = $p -split '/' | Where-Object { $_ -ne '' }
+    }
+    else {
+        return $null
+    }
+
+    if ($segments.Count -eq 0) { return $null }
+
+    # Segmen terakhir berupa variabel {{...}} atau :param -> pertahankan "/" di akhir
+    $last        = [string]$segments[-1]
+    $trailingVar = ($last -match '^\{\{.*\}\}$') -or ($last -match '^:')
+
+    # Buang semua segmen variabel
+    $clean = $segments | Where-Object { $_ -notmatch '^\{\{.*\}\}$' -and $_ -notmatch '^:' }
+
+    $result = '/' + ($clean -join '/')
+    if ($trailingVar) { $result += '/' }
+    return $result
+}
+
 # --- Traversal rekursif ---
 function Walk-Items {
     param($items, [string]$category)
 
     foreach ($item in $items) {
-        # Jika node ini punya request -> ambil url + method
         if ($item.PSObject.Properties.Name -contains 'request' -and $item.request) {
-            $raw    = $item.request.url.raw
+            $p      = Get-CleanPath -url $item.request.url
             $method = $item.request.method
-            if ($raw) {
+            if ($p) {
                 $results.Add([PSCustomObject]@{
                     Category = $category
-                    Url      = $raw
+                    Url      = $p
                     Method   = $method
                 })
             }
         }
 
-        # Jika node punya children -> rekursi
         if ($item.PSObject.Properties.Name -contains 'item' -and $item.item) {
             $cat = if ($category) { $category } else { $item.name }
             Walk-Items -items $item.item -category $cat
@@ -72,13 +113,12 @@ foreach ($topItem in $json.item) {
         Walk-Items -items $topItem.item -category $topItem.name
     }
     elseif ($topItem.PSObject.Properties.Name -contains 'request' -and $topItem.request) {
-        $raw    = $topItem.request.url.raw
-        $method = $topItem.request.method
-        if ($raw) {
+        $p = Get-CleanPath -url $topItem.request.url
+        if ($p) {
             $results.Add([PSCustomObject]@{
                 Category = ""
-                Url      = $raw
-                Method   = $method
+                Url      = $p
+                Method   = $topItem.request.method
             })
         }
     }
