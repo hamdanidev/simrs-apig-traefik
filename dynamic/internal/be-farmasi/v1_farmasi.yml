@@ -3151,7 +3151,7 @@ http:
         - "simrs-cors"
         - "simrs-auth"
 
-    v1_farmasi_laporan-farmasi_get-laporan-kadaluarsa:
+    v1_farmasi_laporan-farmasi_get-laporan-kadaluarsa_GET:
       rule: "PathPrefix(`/v1.0/farmasi/laporan-farmasi/get-laporan-kadaluarsa`) && (Method(`GET`) || Method(`OPTIONS`))"
       service: service-farmasi
       entryPoints:
