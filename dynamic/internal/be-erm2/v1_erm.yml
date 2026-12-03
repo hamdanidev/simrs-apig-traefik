@@ -3799,6 +3799,69 @@ http:
         - "simrs-cors"
         - "simrs-auth"
 
+    v1_erm_asesmen-risiko-jatuh_create_POST:
+      rule: "PathPrefix(`/v1.0/erm/asesmen-risiko-jatuh/create`) && (Method(`POST`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_erm_asesmen-risiko-jatuh_get-list_GET:
+      rule: "PathPrefix(`/v1.0/erm/asesmen-risiko-jatuh/get-list`) && (Method(`GET`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_erm_asesmen-risiko-jatuh_get-list-rm_GET:
+      rule: "PathPrefix(`/v1.0/erm/asesmen-risiko-jatuh/get-list-rm`) && (Method(`GET`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_erm_asesmen-risiko-jatuh_get-by-id_GET:
+      rule: "PathPrefix(`/v1.0/erm/asesmen-risiko-jatuh/get-by-id`) && (Method(`GET`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_erm_asesmen-risiko-jatuh_update_PUT:
+      rule: "PathPrefix(`/v1.0/erm/asesmen-risiko-jatuh/update`) && (Method(`PUT`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_erm_asesmen-risiko-jatuh_update-status_PUT:
+      rule: "PathPrefix(`/v1.0/erm/asesmen-risiko-jatuh/update-status`) && (Method(`PUT`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_erm_asesmen-risiko-jatuh_delete_DELETE:
+      rule: "PathPrefix(`/v1.0/erm/asesmen-risiko-jatuh/delete`) && (Method(`DELETE`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
   services:
     service-erm:
       loadBalancer:
