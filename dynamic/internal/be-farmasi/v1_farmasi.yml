@@ -3160,6 +3160,33 @@ http:
         - "simrs-cors"
         - "simrs-auth"
 
+    v1_farmasi_laporan-farmasi_get-laporan-ekatalog_GET:
+      rule: "PathPrefix(`/v1.0/farmasi/laporan-farmasi/get-laporan-ekatalog`) && (Method(`GET`) || Method(`OPTIONS`))"
+      service: service-farmasi
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_farmasi_laporan-farmasi_get-laporan-pengeluaran-barang_GET:
+      rule: "PathPrefix(`/v1.0/farmasi/laporan-farmasi/get-laporan-pengeluaran-barang`) && (Method(`GET`) || Method(`OPTIONS`))"
+      service: service-farmasi
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
+    v1_farmasi_laporan-farmasi_get-laporan-stock_GET:
+      rule: "PathPrefix(`/v1.0/farmasi/laporan-farmasi/get-laporan-stock`) && (Method(`GET`) || Method(`OPTIONS`))"
+      service: service-farmasi
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
   services:
     service-farmasi:
       loadBalancer:
