@@ -9,6 +9,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
+        - "simrs-throttle"
 
     v1_group_aplikasi_getlistbykdgroup_GET:
       rule: "PathPrefix(`/v1.0/group/aplikasi/getlistbykdgroup/`) && (Method(`GET`) || Method(`OPTIONS`))"
