@@ -8,6 +8,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_pelatihan_get-by-no-identitas_GET:
       rule: "PathPrefix(`/v1.0/master/pelatihan/get-by-no-identitas/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -16,6 +17,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_pelatihan_get-by-nim_GET:
       rule: "PathPrefix(`/v1.0/master/pelatihan/get-by-nim/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -24,6 +26,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_pelatihan_get-by-nama-tanggal-lahir_GET:
       rule: "PathPrefix(`/v1.0/master/pelatihan/get-by-nama-tanggal-lahir/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -56,6 +59,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_peserta-pendidikan_get-by-nim_GET:
       rule: "PathPrefix(`/v1.0/master/peserta-pendidikan/get-by-nim/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -64,6 +68,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_peserta-pendidikan_get-by-nama-tanggal-lahir_GET:
       rule: "PathPrefix(`/v1.0/master/peserta-pendidikan/get-by-nama-tanggal-lahir/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -72,6 +77,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_peserta-pendidikan_create_POST:
       rule: "PathPrefix(`/v1.0/master/peserta-pendidikan/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -96,6 +102,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_bagian-pembelajaran_get-by-kd_GET:
       rule: "PathPrefix(`/v1.0/master/bagian-pembelajaran/get-by-kd/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -104,6 +111,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_bagian-pembelajaran_create_POST:
       rule: "PathPrefix(`/v1.0/master/bagian-pembelajaran/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -136,6 +144,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_bagian_get-by-kd_GET:
       rule: "PathPrefix(`/v1.0/master/bagian/get-by-kd/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -144,6 +153,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_bagian_create_POST:
       rule: "PathPrefix(`/v1.0/master/bagian/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -176,6 +186,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_bagian-ppds_get-by-kd_GET:
       rule: "PathPrefix(`/v1.0/master/bagian-ppds/get-by-kd/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -184,6 +195,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_bagian-ppds_create_POST:
       rule: "PathPrefix(`/v1.0/master/bagian-ppds/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -216,6 +228,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_bagian-pembelajaran-ujian_get-by-kd_GET:
       rule: "PathPrefix(`/v1.0/master/bagian-pembelajaran-ujian/get-by-kd/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -224,6 +237,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_bagian-pembelajaran-ujian_create_POST:
       rule: "PathPrefix(`/v1.0/master/bagian-pembelajaran-ujian/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -256,6 +270,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_bagian-ujian_get-by-kd_GET:
       rule: "PathPrefix(`/v1.0/master/bagian-ujian/get-by-kd/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -264,6 +279,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_bagian-ujian_create_POST:
       rule: "PathPrefix(`/v1.0/master/bagian-ujian/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -296,6 +312,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_jaspel-diklat_get-by-kd_GET:
       rule: "PathPrefix(`/v1.0/master/jaspel-diklat/get-by-kd/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -304,6 +321,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_jaspel-diklat_create_POST:
       rule: "PathPrefix(`/v1.0/master/jaspel-diklat/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -336,6 +354,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_pembelajaran-ujian_get-by-kd_GET:
       rule: "PathPrefix(`/v1.0/master/pembelajaran-ujian/get-by-kd/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -344,6 +363,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_pembelajaran-ujian_create_POST:
       rule: "PathPrefix(`/v1.0/master/pembelajaran-ujian/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -376,6 +396,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_petugas-bagian_getlist_GET:
       rule: "PathPrefix(`/v1.0/master/petugas-bagian/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -384,6 +405,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_petugas-bagian_create_POST:
       rule: "PathPrefix(`/v1.0/master/petugas-bagian/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -416,6 +438,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_petugas-penelitian_getlist_GET:
       rule: "PathPrefix(`/v1.0/master/petugas-penelitian/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -424,6 +447,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_petugas-penelitian_create_POST:
       rule: "PathPrefix(`/v1.0/master/petugas-penelitian/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -456,6 +480,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_petugas-perseptor_getlist_GET:
       rule: "PathPrefix(`/v1.0/master/petugas-perseptor/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -464,6 +489,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_petugas-perseptor_create_POST:
       rule: "PathPrefix(`/v1.0/master/petugas-perseptor/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -496,6 +522,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_petugas-ruangan_getlist-by-kd-ruangan_GET:
       rule: "PathPrefix(`/v1.0/master/petugas-ruangan/getlist-by-kd-ruangan/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -504,6 +531,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_master_petugas-ruangan_create_POST:
       rule: "PathPrefix(`/v1.0/master/petugas-ruangan/create`) && (Method(`POST`) || Method(`OPTIONS`))"
