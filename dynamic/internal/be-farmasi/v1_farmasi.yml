@@ -684,7 +684,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_farmasi_order-obat_buka-order-obat_PUT:
       rule: "PathPrefix(`/v1.0/farmasi/order-obat/buka-order-obat/`) && (Method(`PUT`) || Method(`OPTIONS`))"
@@ -730,7 +730,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_farmasi_order-obat_laporan-gudel_GET:
       rule: "PathPrefix(`/v1.0/farmasi/order-obat/laporan-gudel`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -893,7 +893,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_farmasi_history-stock_getlist-laporan-depan_GET:
       rule: "PathPrefix(`/v1.0/farmasi/history-stock/getlist-laporan-depan`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -903,7 +903,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_farmasi_master-barang-produksi_get-list-barang-produksi_GET:
       rule: "PathPrefix(`/v1.0/farmasi/master-barang-produksi/get-list-barang-produksi`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -1417,7 +1417,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_farmasi_paket-obat_get-list-paket-obat_GET:
       rule: "PathPrefix(`/v1.0/farmasi/paket-obat/get-list-paket-obat`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -1607,7 +1607,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_farmasi_pembelian-barang_create-pembelian-barang-farmasi_POST:
       rule: "PathPrefix(`/v1.0/farmasi/pembelian-barang/create-pembelian-barang-farmasi`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -3165,7 +3165,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_farmasi_laporan-farmasi_get-laporan-ekatalog_GET:
       rule: "PathPrefix(`/v1.0/farmasi/laporan-farmasi/get-laporan-ekatalog`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -3175,7 +3175,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_farmasi_laporan-farmasi_get-laporan-pengeluaran-barang_GET:
       rule: "PathPrefix(`/v1.0/farmasi/laporan-farmasi/get-laporan-pengeluaran-barang`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -3185,7 +3185,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_farmasi_laporan-farmasi_get-laporan-stock_GET:
       rule: "PathPrefix(`/v1.0/farmasi/laporan-farmasi/get-laporan-stock`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -3195,7 +3195,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
   services:
     service-farmasi:

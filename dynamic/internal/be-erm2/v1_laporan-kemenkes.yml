@@ -9,7 +9,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_laporan-kemenkes_get_GET:
       rule: "PathPrefix(`/v1.0/laporan-kemenkes/get`) && (Method(`GET`) || Method(`OPTIONS`))"
