@@ -36,7 +36,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_pasien-operasi_update-operasi_PUT:
       rule: "PathPrefix(`/v1.0/pasien-operasi/update-operasi`) && (Method(`PUT`) || Method(`OPTIONS`))"

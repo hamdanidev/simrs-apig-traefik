@@ -81,7 +81,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_pasien-rawat-jalan_buka-layanan_PUT:
       rule: "PathPrefix(`/v1.0/pasien-rawat-jalan/buka-layanan/`) && (Method(`PUT`) || Method(`OPTIONS`))"
