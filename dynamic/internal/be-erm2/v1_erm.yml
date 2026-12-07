@@ -1738,7 +1738,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_erm_mini-nutritional-assessment_getlist_GET:
       rule: "PathPrefix(`/v1.0/erm/mini-nutritional-assessment/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -3323,7 +3323,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_erm_laporan-10-besar-penyakit-rehab-medis_getlist_GET:
       rule: "PathPrefix(`/v1.0/erm/laporan-10-besar-penyakit-rehab-medis/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -3333,7 +3333,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_erm_laporan-kunjungan-spesialis-registrasi_rekap_GET:
       rule: "PathPrefix(`/v1.0/erm/laporan-kunjungan-spesialis-registrasi/rekap`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -3343,7 +3343,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_erm_permintaan-makanan-gizi_get-by-ruang-rawat_GET:
       rule: "PathPrefix(`/v1.0/erm/permintaan-makanan-gizi/get-by-ruang-rawat/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -3407,7 +3407,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+        # - "simrs-throttle"
 
     v1_erm_laporan-bor-los-toi_getlist_per-ruangan_GET:
       rule: "PathPrefix(`/v1.0/erm/laporan-bor-los-toi/getlist/per-ruangan`) && (Method(`GET`) || Method(`OPTIONS`))"
