@@ -9,6 +9,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
+        - "simrs-throttle"
 
     v1_data-umbal_rekap_GET:
       rule: "PathPrefix(`/v1.0/data-umbal/rekap/`) && (Method(`GET`) || Method(`OPTIONS`))"
