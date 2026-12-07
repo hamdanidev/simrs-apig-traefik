@@ -4,12 +4,12 @@ http:
       plugin:
         throttle:
           # Batas maksimal request yang diproses bersamaan
-          maxRequests: 3
+          maxRequests: 2
           # Jarak minimum antar request (delay 3 detik)
-          spacing: "3s"
+          spacing: "15s"
           # Batas antrean dan waktu tunggu (sesuaikan kebutuhan)
-          maxQueue: 50
-          maxWait: "30s"
+          maxQueue: 10
+          maxWait: "50s"
           verbose: true
     simrs-cors:
       headers:
