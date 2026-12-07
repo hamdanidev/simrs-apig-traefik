@@ -8,6 +8,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
         - "simrs-basic-auth"
         #- "simrs-auth"
 

@@ -549,6 +549,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
+        - "simrs-throttle"
 
     v1_pendaftaran_list-kunjungan_GET:
       rule: "PathPrefix(`/v1.0/pendaftaran/list-kunjungan`) && (Method(`GET`) || Method(`OPTIONS`))"
