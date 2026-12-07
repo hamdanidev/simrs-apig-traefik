@@ -8,7 +8,7 @@ http:
           # Jarak minimum antar request (delay 3 detik)
           spacing: "15s"
           # Batas antrean dan waktu tunggu (sesuaikan kebutuhan)
-          maxQueue: 50
+          maxQueue: 10
           maxWait: "30s"
           verbose: true
     simrs-cors:
