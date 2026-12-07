@@ -44,3 +44,6 @@ experimental:
     jwt:
       moduleName: github.com/tpaulus/jwt-middleware
       version: v1.1.10
+    throttle:   # harus sama dengan nama di bawah "plugin:"
+      moduleName: github.com/joegarb/traefik-throttle
+      version: v0.3.3  # ganti dengan rilis terbaru
