@@ -63,6 +63,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
+        - "simrs-throttle"
 
     v1_interop-wsantrian_task-id_get-by-id_GET:
       rule: "PathPrefix(`/v1.0/interop-wsantrian/task-id/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -126,6 +127,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
+        - "simrs-throttle"
 
     v1_interop-wsantrian_task-id_capaian-mjkn_GET:
       rule: "PathPrefix(`/v1.0/interop-wsantrian/task-id/capaian-mjkn`) && (Method(`GET`) || Method(`OPTIONS`))"
