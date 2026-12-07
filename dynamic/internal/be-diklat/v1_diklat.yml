@@ -8,6 +8,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_kaji-proposal_get-by-id_GET:
       rule: "PathPrefix(`/v1.0/diklat/kaji-proposal/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -16,6 +17,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_kaji-proposal_get-by-no-registrasi_GET:
       rule: "PathPrefix(`/v1.0/diklat/kaji-proposal/get-by-no-registrasi/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -24,6 +26,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_kaji-proposal_get-by-nomor-surat_GET:
       rule: "PathPrefix(`/v1.0/diklat/kaji-proposal/get-by-nomor-surat/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -32,6 +35,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_kaji-proposal_create_POST:
       rule: "PathPrefix(`/v1.0/diklat/kaji-proposal/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -80,6 +84,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_kaji-proposal_update-bukti-bayar_PUT:
       rule: "PathPrefix(`/v1.0/diklat/kaji-proposal/update-bukti-bayar`) && (Method(`PUT`) || Method(`OPTIONS`))"
@@ -96,6 +101,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_petugas-kaji-proposal_get-by-id_GET:
       rule: "PathPrefix(`/v1.0/diklat/petugas-kaji-proposal/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -104,6 +110,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_petugas-kaji-proposal_get-by-no-registrasi_GET:
       rule: "PathPrefix(`/v1.0/diklat/petugas-kaji-proposal/get-by-no-registrasi/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -112,6 +119,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_petugas-kaji-proposal_get-by-id-kaji-proposal_GET:
       rule: "PathPrefix(`/v1.0/diklat/petugas-kaji-proposal/get-by-id-kaji-proposal/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -120,6 +128,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_petugas-kaji-proposal_create_POST:
       rule: "PathPrefix(`/v1.0/diklat/petugas-kaji-proposal/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -152,6 +161,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_petugas-penelitian_get-by-id_GET:
       rule: "PathPrefix(`/v1.0/diklat/petugas-penelitian/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -160,6 +170,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_petugas-penelitian_get-by-no-registrasi_GET:
       rule: "PathPrefix(`/v1.0/diklat/petugas-penelitian/get-by-no-registrasi/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -168,6 +179,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_petugas-penelitian_get-by-id-penelitian_GET:
       rule: "PathPrefix(`/v1.0/diklat/petugas-penelitian/get-by-id-penelitian/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -176,6 +188,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_petugas-penelitian_create_POST:
       rule: "PathPrefix(`/v1.0/diklat/petugas-penelitian/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -208,6 +221,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_petugas-pre-terap_get-by-id_GET:
       rule: "PathPrefix(`/v1.0/diklat/petugas-pre-terap/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -216,6 +230,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_petugas-pre-terap_get-by-no-registrasi_GET:
       rule: "PathPrefix(`/v1.0/diklat/petugas-pre-terap/get-by-no-registrasi/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -224,6 +239,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_petugas-pre-terap_get-by-id-pre-terap_GET:
       rule: "PathPrefix(`/v1.0/diklat/petugas-pre-terap/get-by-id-pre-terap/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -232,6 +248,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_petugas-pre-terap_create_POST:
       rule: "PathPrefix(`/v1.0/diklat/petugas-pre-terap/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -264,6 +281,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_pre-terap_get-by-id_GET:
       rule: "PathPrefix(`/v1.0/diklat/pre-terap/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -272,6 +290,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_pre-terap_get-by-no-registrasi_GET:
       rule: "PathPrefix(`/v1.0/diklat/pre-terap/get-by-no-registrasi/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -280,6 +299,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_pre-terap_get-by-nomor-surat_GET:
       rule: "PathPrefix(`/v1.0/diklat/pre-terap/get-by-nomor-surat/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -336,6 +356,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_pre-terap_update-bukti-bayar_PUT:
       rule: "PathPrefix(`/v1.0/diklat/pre-terap/update-bukti-bayar`) && (Method(`PUT`) || Method(`OPTIONS`))"
@@ -352,6 +373,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_tindakan-penelitian_get-by-id_GET:
       rule: "PathPrefix(`/v1.0/diklat/tindakan-penelitian/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -360,6 +382,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_tindakan-penelitian_get-by-no-registrasi_GET:
       rule: "PathPrefix(`/v1.0/diklat/tindakan-penelitian/get-by-no-registrasi/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -368,6 +391,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_diklat_tindakan-penelitian_create_POST:
       rule: "PathPrefix(`/v1.0/diklat/tindakan-penelitian/create`) && (Method(`POST`) || Method(`OPTIONS`))"

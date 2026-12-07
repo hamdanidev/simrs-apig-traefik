@@ -8,6 +8,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_kaji-etik_get-by-id_GET:
       rule: "PathPrefix(`/v1.0/kaji-etik/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -16,6 +17,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_kaji-etik_get-by-no-registrasi_GET:
       rule: "PathPrefix(`/v1.0/kaji-etik/get-by-no-registrasi/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -24,6 +26,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_kaji-etik_get-by-nomor-surat_GET:
       rule: "PathPrefix(`/v1.0/kaji-etik/get-by-nomor-surat/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -32,6 +35,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_kaji-etik_create_POST:
       rule: "PathPrefix(`/v1.0/kaji-etik/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -80,6 +84,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
+        - "simrs-throttle"
 
     v1_kaji-etik_update-bukti-bayar_PUT:
       rule: "PathPrefix(`/v1.0/kaji-etik/update-bukti-bayar`) && (Method(`PUT`) || Method(`OPTIONS`))"
