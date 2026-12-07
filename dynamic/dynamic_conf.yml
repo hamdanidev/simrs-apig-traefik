@@ -4,9 +4,9 @@ http:
       plugin:
         throttle:
           # Batas maksimal request yang diproses bersamaan
-          maxRequests: 1
+          maxRequests: 5
           # Jarak minimum antar request (delay 3 detik)
-          spacing: "30s"
+          spacing: "3s"
           # Batas antrean dan waktu tunggu (sesuaikan kebutuhan)
           maxQueue: 50
           maxWait: "30s"
