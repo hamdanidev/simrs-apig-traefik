@@ -27,7 +27,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_instalasi_lab_laporan-kunjungan-lab-pa-eksternal_GET:
       rule: "PathPrefix(`/v1.0/instalasi/lab/laporan-kunjungan-lab-pa-eksternal/`) && (Method(`GET`) || Method(`OPTIONS`))"

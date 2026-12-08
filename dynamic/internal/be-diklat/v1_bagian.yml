@@ -8,7 +8,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_bed-side-theaching_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/bed-side-theaching/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -17,7 +17,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_bed-side-theaching_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/bed-side-theaching/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -90,7 +90,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_case-report_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/case-report/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -99,7 +99,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_case-report_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/case-report/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -132,7 +132,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_cbd_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/cbd/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -141,7 +141,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_cbd_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/cbd/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -174,7 +174,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_cbt_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/cbt/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -183,7 +183,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_cbt_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/cbt/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -216,7 +216,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_clinical-skill_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/clinical-skill/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -225,7 +225,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_clinical-skill_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/clinical-skill/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -258,7 +258,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_clinical-theacing_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/clinical-theacing/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -267,7 +267,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_clinical-theacing_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/clinical-theacing/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -300,7 +300,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_dops_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/dops/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -309,7 +309,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_dops_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/dops/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -342,7 +342,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_etika_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/etika/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -351,7 +351,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_etika_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/etika/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -384,7 +384,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_journal-reading_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/journal-reading/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -393,7 +393,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_journal-reading_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/journal-reading/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -426,7 +426,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_laporan-jaga_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/laporan-jaga/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -435,7 +435,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_laporan-jaga_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/laporan-jaga/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -468,7 +468,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_laporan-kegiatan-poliklinik_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/laporan-kegiatan-poliklinik/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -477,7 +477,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_laporan-kegiatan-poliklinik_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/laporan-kegiatan-poliklinik/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -510,7 +510,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_manajemen-kasus_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/manajemen-kasus/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -519,7 +519,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_manajemen-kasus_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/manajemen-kasus/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -552,7 +552,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_mini-cex_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/mini-cex/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -561,7 +561,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_mini-cex_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/mini-cex/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -594,7 +594,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_osce_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/osce/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -603,7 +603,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_osce_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/osce/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -636,7 +636,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_post-test_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/post-test/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -645,7 +645,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_post-test_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/post-test/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -678,7 +678,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_pre-test_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/pre-test/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -687,7 +687,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_pre-test_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/pre-test/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -720,7 +720,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_refleksi-kasus_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/refleksi-kasus/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -729,7 +729,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_refleksi-kasus_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/refleksi-kasus/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -762,7 +762,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_ronde_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/ronde/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -771,7 +771,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_ronde_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/ronde/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -804,7 +804,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_tugas-akhir_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/tugas-akhir/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -813,7 +813,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_tugas-akhir_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/tugas-akhir/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -846,7 +846,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_tugas-ruangan_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/tugas-ruangan/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -855,7 +855,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_tugas-ruangan_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/tugas-ruangan/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -888,7 +888,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_tutorial-klinik_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/tutorial-klinik/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -897,7 +897,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_tutorial-klinik_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/tutorial-klinik/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -930,7 +930,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_tinjauan-pustaka_getlist_GET:
       rule: "PathPrefix(`/v1.0/bagian/tinjauan-pustaka/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -939,7 +939,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_bagian_tinjauan-pustaka_create_POST:
       rule: "PathPrefix(`/v1.0/bagian/tinjauan-pustaka/create`) && (Method(`POST`) || Method(`OPTIONS`))"

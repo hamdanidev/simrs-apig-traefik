@@ -8,7 +8,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_magang_kegiatan-magang_get-by-id_GET:
       rule: "PathPrefix(`/v1.0/magang/kegiatan-magang/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -17,7 +17,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_magang_kegiatan-magang_get-by-no-registrasi_GET:
       rule: "PathPrefix(`/v1.0/magang/kegiatan-magang/get-by-no-registrasi/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -26,7 +26,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_magang_kegiatan-magang_create_POST:
       rule: "PathPrefix(`/v1.0/magang/kegiatan-magang/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -83,7 +83,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_magang_magang_get-by-no-registrasi_GET:
       rule: "PathPrefix(`/v1.0/magang/magang/get-by-no-registrasi/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -92,7 +92,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_magang_magang_create_POST:
       rule: "PathPrefix(`/v1.0/magang/magang/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -133,7 +133,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_magang_peserta-magang_create_POST:
       rule: "PathPrefix(`/v1.0/magang/peserta-magang/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -166,7 +166,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_magang_petugas-magang_get-by-id_GET:
       rule: "PathPrefix(`/v1.0/magang/petugas-magang/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -175,7 +175,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_magang_petugas-magang_get-by-no-registrasi_GET:
       rule: "PathPrefix(`/v1.0/magang/petugas-magang/get-by-no-registrasi/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -184,7 +184,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_magang_petugas-magang_get-by-id-kegiatan-magang_GET:
       rule: "PathPrefix(`/v1.0/magang/petugas-magang/get-by-id-kegiatan-magang/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -193,7 +193,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_magang_petugas-magang_create_POST:
       rule: "PathPrefix(`/v1.0/magang/petugas-magang/create`) && (Method(`POST`) || Method(`OPTIONS`))"
@@ -226,7 +226,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_magang_tindakan-magang_get-by-id_GET:
       rule: "PathPrefix(`/v1.0/magang/tindakan-magang/get-by-id/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -235,7 +235,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_magang_tindakan-magang_get-by-no-registrasi_GET:
       rule: "PathPrefix(`/v1.0/magang/tindakan-magang/get-by-no-registrasi/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -244,7 +244,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_magang_tindakan-magang_get-by-id-kegiatan-magang_GET:
       rule: "PathPrefix(`/v1.0/magang/tindakan-magang/get-by-id-kegiatan-magang/`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -253,7 +253,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_magang_tindakan-magang_create_POST:
       rule: "PathPrefix(`/v1.0/magang/tindakan-magang/create`) && (Method(`POST`) || Method(`OPTIONS`))"

@@ -8,7 +8,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
   services:
     service-diklat:

@@ -8,7 +8,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_komite-etik_getlist_GET:
       rule: "PathPrefix(`/v1.0/komite-etik/getlist`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -17,7 +17,7 @@ http:
         - web
       middlewares:
         - "simrs-cors"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_komite-etik_create_POST:
       rule: "PathPrefix(`/v1.0/komite-etik/create`) && (Method(`POST`) || Method(`OPTIONS`))"

@@ -42,7 +42,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
   services:
     service-kepegawaian:

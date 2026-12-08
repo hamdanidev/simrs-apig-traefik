@@ -128,7 +128,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_sirs-online_erm_laporan-kebidanan_rl36_GET:
       rule: "PathPrefix(`/v1.0/sirs-online/erm/laporan-kebidanan/rl36`) && (Method(`GET`) || Method(`OPTIONS`))"

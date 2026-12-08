@@ -1719,7 +1719,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_erm_laporan-indeks-penyakit_get-all_GET:
       rule: "PathPrefix(`/v1.0/erm/laporan-indeks-penyakit/get-all`) && (Method(`GET`) || Method(`OPTIONS`))"
@@ -3678,7 +3678,7 @@ http:
       middlewares:
         - "simrs-cors"
         - "simrs-auth"
-        - "simrs-throttle"
+#        - "simrs-throttle"
 
     v1_erm_laporan-indeks-kematian_get-all_GET:
       rule: "PathPrefix(`/v1.0/erm/laporan-indeks-kematian/get-all`) && (Method(`GET`) || Method(`OPTIONS`))"
