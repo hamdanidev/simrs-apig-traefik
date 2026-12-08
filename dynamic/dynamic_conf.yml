@@ -6,7 +6,7 @@ http:
           # Batas maksimal request yang diproses bersamaan
           maxRequests: 2
           # Jarak minimum antar request (delay 3 detik)
-          spacing: "15s"
+          spacing: "10s"
           # Batas antrean dan waktu tunggu (sesuaikan kebutuhan)
           maxQueue: 10
           maxWait: "50s"
