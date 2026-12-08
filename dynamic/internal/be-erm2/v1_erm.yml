@@ -3995,6 +3995,15 @@ http:
         - "simrs-cors"
         - "simrs-auth"
 
+    v1_koding-rm_pasienigd_getlist-all_GET:
+      rule: "PathPrefix(`/v1.0/koding-rm/pasienigd/getlist-all`) && (Method(`GET`) || Method(`OPTIONS`))"
+      service: service-erm
+      entryPoints:
+        - web
+      middlewares:
+        - "simrs-cors"
+        - "simrs-auth"
+
   services:
     service-erm:
       loadBalancer:
